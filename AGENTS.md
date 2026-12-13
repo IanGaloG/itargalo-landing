@@ -1,7 +1,7 @@
 ## Proyecto
 Landing de Itargalo, empresa de integración tecnológica para negocios (automatización primero; seguridad con cámaras y sensores como "Próximamente").
 Stack: Astro 7 (sitio estático), Tailwind CSS 4, TypeScript. Fuente Jost servida desde el propio sitio.
-Se publica en GitHub Pages. Todavía no está publicada.
+Se publica en GitHub Pages con el workflow `.github/workflows/deploy.yml`, que corre con cada push a `main`: https://iangalog.github.io/itargalo-landing/
 
 ## Comandos
 - npm run dev: servidor local en http://localhost:4321/itargalo-landing/. Para agentes: `npx astro dev --background`, y se maneja con `astro dev stop`, `astro dev status` y `astro dev logs`.
@@ -30,7 +30,9 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Nunca usar "monitoreo", "central" ni "respuesta ante eventos" (Ley 12.297 de la Provincia de Buenos Aires). Nunca "agencia".
 - Sin testimonios, cifras ni precios inventados.
 - Lo marcado "Próximamente" no se presenta como servicio disponible.
-- Colores y tipografía: variables en `src/styles/global.css`. El número de WhatsApp y los textos del sitio para buscadores: `src/config.ts`.
+- Colores y tipografía: variables en `src/styles/global.css`. El acento va solo en el botón y en el ojo del logo; los resaltados de texto usan `realce`.
+- El número de WhatsApp y los textos del sitio para buscadores: `src/config.ts`.
+- Pendiente: imagen para compartir (`og:image`), cuando Ian tenga el isotipo y el logotipo.
 - El sitio vive en una subcarpeta (`base` en `astro.config.mjs`): los enlaces internos y los archivos de `public/` se arman con `import.meta.env.BASE_URL`.
 
 ## Forma de trabajar

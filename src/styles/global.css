@@ -2,38 +2,46 @@
 
 /*
   Kit de marca de Itargalo.
-  Tema por defecto: "arena" (el estilo Arena de Ian: carbón, arena y terracota).
-  Para cambiar de tema en toda la página: <html data-tema="teal"> o "papel".
+  Las tres paletas salen de las notas de paletas guardadas en Obsidian (30_Knowledge/Contenido).
+  Regla de uso: dos colores base hacen casi todo el trabajo (fondo y texto) y el acento
+  queda reservado para el botón y el ojo del logo. Los resaltados de texto usan "realce".
+  Tema por defecto: "noche". Para cambiarlo en toda la página: <html data-tema="teal"> o "bosque".
 */
 :root,
-[data-tema="arena"] {
-  --fondo: #1a1714;
-  --superficie: #231f1b;
-  --texto: #e8dcc4;
-  --tenue: #b9ae99;
-  --acento: #d9773a;
-  --sobre-acento: #1a1714;
-  --linea: #4a423a;
+[data-tema="noche"] {
+  /* Azul marino con acento naranja: #0B132B #1C2541 #3A506B #5BC0DE #F4D6B0 #D97706 */
+  --fondo: #0b132b;
+  --superficie: #1c2541;
+  --texto: #f4d6b0;
+  --tenue: #a9b7c9;
+  --realce: #5bc0de;
+  --acento: #d97706;
+  --sobre-acento: #0b132b;
+  --linea: #3a506b;
 }
 
 [data-tema="teal"] {
+  /* Teal con acento terracota: #0A0F14 #0F3D3E #2E6F73 #7FB3B8 #EADCC8 #C6601F */
   --fondo: #0a0f14;
-  --superficie: #0f2a2c;
+  --superficie: #0f3d3e;
   --texto: #eadcc8;
-  --tenue: #9dbfc2;
-  --acento: #d9773a;
+  --tenue: #b4ced1;
+  --realce: #7fb3b8;
+  --acento: #c6601f;
   --sobre-acento: #0a0f14;
-  --linea: #2e5557;
+  --linea: #2e6f73;
 }
 
-[data-tema="papel"] {
-  --fondo: #f3ecdd;
-  --superficie: #e8dcc4;
-  --texto: #1a1714;
-  --tenue: #5a5046;
-  --acento: #a8521c;
-  --sobre-acento: #fbf7ee;
-  --linea: #cbbd9f;
+[data-tema="bosque"] {
+  /* Verde salvia con acento dorado: #0B0F0D #1F2A1F #3E5A3F #8CA98C #D9C7A3 #B08D57 */
+  --fondo: #0b0f0d;
+  --superficie: #1f2a1f;
+  --texto: #d9c7a3;
+  --tenue: #a9b5a6;
+  --realce: #8ca98c;
+  --acento: #b08d57;
+  --sobre-acento: #0b0f0d;
+  --linea: #3e5a3f;
 }
 
 @theme inline {
@@ -41,6 +49,7 @@
   --color-superficie: var(--superficie);
   --color-texto: var(--texto);
   --color-tenue: var(--tenue);
+  --color-realce: var(--realce);
   --color-acento: var(--acento);
   --color-sobre-acento: var(--sobre-acento);
   --color-linea: var(--linea);

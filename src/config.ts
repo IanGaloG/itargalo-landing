@@ -2,9 +2,7 @@
 
 // Número de WhatsApp en formato internacional, solo dígitos y sin "+".
 // Ejemplo para un celular de Buenos Aires: "54911" + los 8 dígitos.
-// PENDIENTE: mientras esté vacío, el botón abre WhatsApp con el mensaje armado
-// pero sin destinatario. Completarlo antes de publicar.
-export const WHATSAPP_NUMERO = "";
+export const WHATSAPP_NUMERO = "5491177421692";
 
 if (import.meta.env.PROD && !/^\d{10,15}$/.test(WHATSAPP_NUMERO)) {
   console.warn("\n[itargalo] FALTA WHATSAPP_NUMERO en src/config.ts: los botones abren WhatsApp sin destinatario. No publicar así.\n");

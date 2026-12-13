@@ -15,7 +15,7 @@ const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : 
 ---
 
 <!doctype html>
-<html lang="es-AR" data-tema="arena">
+<html lang="es-AR" data-tema="noche">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,7 +24,7 @@ const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : 
     {!indexar && <meta name="robots" content="noindex" />}
     {urlCanonica && <link rel="canonical" href={urlCanonica} />}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <meta name="theme-color" content="#1a1714" />
+    <meta name="theme-color" content="#0b132b" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content={SITIO.nombre} />
@@ -32,10 +32,10 @@ const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : 
     <meta property="og:description" content={descripcion} />
     {urlCanonica && <meta property="og:url" content={urlCanonica} />}
     <script is:inline>
-      // Vista previa de temas: agregar ?tema=teal o ?tema=papel a la dirección.
+      // Vista previa de temas: agregar ?tema=teal o ?tema=bosque a la dirección.
       {
         const tema = new URLSearchParams(location.search).get("tema");
-        if (["arena", "teal", "papel"].includes(tema)) document.documentElement.dataset.tema = tema;
+        if (["noche", "teal", "bosque"].includes(tema)) document.documentElement.dataset.tema = tema;
       }
     </script>
   </head>

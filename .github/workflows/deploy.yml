@@ -1,0 +1,34 @@
+name: Publicar en GitHub Pages
+
+on:
+  # Corre con cada push a main.
+  push:
+    branches: [main]
+  # Permite correrlo a mano desde la pestaña Actions de GitHub.
+  workflow_dispatch:
+
+# Permisos mínimos para clonar el repo y crear el deploy de Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v7
+      - name: Instalar, generar y subir el sitio
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

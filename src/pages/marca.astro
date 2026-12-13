@@ -8,23 +8,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const temas = [
   {
-    id: "arena",
-    nombre: "Arena",
-    nota: "Carbón, arena y terracota. Cálida y sobria.",
+    id: "noche",
+    nombre: "Noche",
+    nota: "Azul marino, crema y botón naranja. La que queda por defecto.",
   },
   {
     id: "teal",
-    nombre: "Noche teal",
-    nota: "Mismo acento terracota sobre un fondo azul verdoso. Más tecnológica, menos cálida.",
+    nombre: "Teal",
+    nota: "Azul verdoso oscuro, arena y botón terracota.",
   },
   {
-    id: "papel",
-    nombre: "Papel",
-    nota: "Versión clara. Se lee mejor al sol y se parece menos a una página de tecnología.",
+    id: "bosque",
+    nombre: "Bosque",
+    nota: "Verde salvia, arena y botón dorado.",
   },
 ];
 
-const colores = ["fondo", "superficie", "texto", "tenue", "acento", "linea"];
+const colores = ["fondo", "superficie", "texto", "tenue", "realce", "acento", "linea"];
 ---
 
 <Layout titulo="Kit de marca | Itargalo" indexar={false}>
@@ -44,7 +44,7 @@ const colores = ["fondo", "superficie", "texto", "tenue", "acento", "linea"];
               <Logo />
             </div>
             <p class="titulo mt-8 text-2xl sm:text-3xl">
-              Tu negocio, con menos <span class="font-medium text-acento">tareas manuales</span>
+              Tu negocio, con menos <span class="font-medium text-realce">tareas manuales</span>
             </p>
             <p class="mt-3 max-w-xl text-tenue">{tema.nota}</p>
             <p class="mt-6 inline-flex min-h-12 items-center bg-acento px-6 font-medium text-sobre-acento">
