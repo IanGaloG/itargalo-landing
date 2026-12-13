@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/*
+  Kit de marca de Itargalo.
+  Tema por defecto: "arena" (el estilo Arena de Ian: carbón, arena y terracota).
+  Para cambiar de tema en toda la página: <html data-tema="teal"> o "papel".
+*/
+:root,
+[data-tema="arena"] {
+  --fondo: #1a1714;
+  --superficie: #231f1b;
+  --texto: #e8dcc4;
+  --tenue: #b9ae99;
+  --acento: #d9773a;
+  --sobre-acento: #1a1714;
+  --linea: #4a423a;
+}
+
+[data-tema="teal"] {
+  --fondo: #0a0f14;
+  --superficie: #0f2a2c;
+  --texto: #eadcc8;
+  --tenue: #9dbfc2;
+  --acento: #d9773a;
+  --sobre-acento: #0a0f14;
+  --linea: #2e5557;
+}
+
+[data-tema="papel"] {
+  --fondo: #f3ecdd;
+  --superficie: #e8dcc4;
+  --texto: #1a1714;
+  --tenue: #5a5046;
+  --acento: #a8521c;
+  --sobre-acento: #fbf7ee;
+  --linea: #cbbd9f;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-tenue: var(--tenue);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-linea: var(--linea);
+  --font-sans: "Jost Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos: Jost liviana, en mayúsculas espaciadas, como en el resto de la marca de Ian. */
+.titulo {
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.etiqueta {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--tenue);
+}
+
+/* Línea de horizonte que se dibuja desde la izquierda debajo de cada título. */
+.horizonte {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background-color: var(--linea);
+  transform-origin: left;
+  animation: dibujar 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes dibujar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Concreto oscuro: luz cenital tenue arriba y grano sutil. */
+.concreto {
+  position: relative;
+  isolation: isolate;
+}
+
+.concreto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 50% 0%, color-mix(in srgb, var(--texto) 9%, transparent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .horizonte {
+    animation: none;
+  }
+}

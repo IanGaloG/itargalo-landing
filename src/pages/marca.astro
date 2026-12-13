@@ -1,0 +1,70 @@
+---
+// Kit de marca: página interna para elegir paleta. No se enlaza desde la landing ni se indexa.
+import Layout from "../layouts/Layout.astro";
+import Logo from "../components/Logo.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const temas = [
+  {
+    id: "arena",
+    nombre: "Arena",
+    nota: "Recomendada. Es el estilo de tus videos y de GaloForza: una sola identidad para Ian y para Itargalo.",
+  },
+  {
+    id: "teal",
+    nombre: "Noche teal",
+    nota: "Mismo acento terracota sobre un fondo azul verdoso. Más tecnológica, menos cálida.",
+  },
+  {
+    id: "papel",
+    nombre: "Papel",
+    nota: "Versión clara. Se lee mejor al sol y se parece menos a una página de tecnología.",
+  },
+];
+
+const colores = ["fondo", "superficie", "texto", "tenue", "acento", "linea"];
+---
+
+<Layout titulo="Kit de marca | Itargalo" indexar={false}>
+  <main id="contenido" class="mx-auto max-w-5xl px-5 py-12">
+    <h1 class="titulo text-3xl">Kit de marca</h1>
+    <p class="mt-3 max-w-2xl text-tenue">
+      Tres paletas con el mismo logo y la misma tipografía (Jost). Para ver la landing entera con cada una, usá el
+      enlace de cada tarjeta.
+    </p>
+
+    <div class="mt-10 grid gap-8">
+      {
+        temas.map((tema) => (
+          <section data-tema={tema.id} class="border border-linea bg-fondo p-6 text-texto sm:p-10">
+            <p class="etiqueta">{tema.nombre}</p>
+            <div class="mt-6 text-5xl sm:text-7xl">
+              <Logo />
+            </div>
+            <p class="titulo mt-8 text-2xl sm:text-3xl">
+              Tu negocio, con menos <span class="font-medium text-acento">tareas manuales</span>
+            </p>
+            <p class="mt-3 max-w-xl text-tenue">{tema.nota}</p>
+            <p class="mt-6 inline-flex min-h-12 items-center bg-acento px-6 font-medium text-sobre-acento">
+              Escribime por WhatsApp
+            </p>
+            <ul class="mt-8 flex flex-wrap gap-3">
+              {colores.map((color) => (
+                <li class="text-sm text-tenue">
+                  <span class="block h-12 w-20 border border-linea" style={`background-color: var(--${color})`} />
+                  {color}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6">
+              <a href={`${base}/?tema=${tema.id}`} class="underline underline-offset-4">
+                Ver la landing con esta paleta
+              </a>
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,53 @@
+---
+// Logo tipográfico "itargalo" en minúscula.
+// El punto de la i es el ojo del gato (o el lente de una cámara): un círculo con pupila vertical.
+interface Props {
+  class?: string;
+}
+const { class: clase = "" } = Astro.props;
+---
+
+<span class:list={["logo", clase]} role="img" aria-label="Itargalo">
+  <span class="logo-i" aria-hidden="true">ı<span class="logo-ojo"></span></span><span aria-hidden="true">targalo</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .logo-i {
+    position: relative;
+    letter-spacing: 0;
+    margin-right: 0.12em;
+  }
+
+  .logo-ojo {
+    position: absolute;
+    left: 50%;
+    bottom: 0.66em;
+    width: 0.24em;
+    height: 0.24em;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background-color: var(--acento);
+  }
+
+  .logo-ojo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: 22%;
+    height: 76%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background-color: var(--fondo);
+  }
+</style>

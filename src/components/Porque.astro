@@ -1,0 +1,45 @@
+---
+import Seccion from "./Seccion.astro";
+
+const razones = [
+  {
+    nombre: "Primero el problema, después la herramienta",
+    texto: "Arranco por lo que te hace perder tiempo o plata y recién ahí elijo con qué resolverlo.",
+  },
+  {
+    nombre: "Lo digital y lo físico juntos",
+    texto: "La misma persona conecta tu WhatsApp, tus planillas y, más adelante, tus cámaras y sensores.",
+  },
+  {
+    nombre: "Sin dependencias raras",
+    texto: "Uso herramientas profesionales y abiertas, y los servicios oficiales de cada plataforma.",
+  },
+  {
+    nombre: "Trato directo",
+    texto: "Hablás conmigo, no con un call center.",
+  },
+];
+---
+
+<Seccion id="por-que" etiqueta="Por qué Itargalo" titulo="Cuatro razones para trabajar conmigo">
+  <dl class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+    {
+      razones.map((razon) => (
+        <div>
+          <dt class="text-xl font-medium">{razon.nombre}</dt>
+          <dd class="mt-2 text-tenue">{razon.texto}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="mt-14 border-l border-acento pl-6">
+    <p class="etiqueta mb-3">Con qué trabajamos</p>
+    <p class="max-w-3xl">
+      Trabajo con herramientas profesionales de automatización y domótica de código abierto, como
+      <strong class="font-medium">n8n</strong> y <strong class="font-medium">Home Assistant</strong>, y con la
+      <strong class="font-medium">API oficial de WhatsApp</strong>. Eso significa que tus automatizaciones no dependen
+      de una plataforma cerrada y crecen con tu negocio.
+    </p>
+  </div>
+</Seccion>

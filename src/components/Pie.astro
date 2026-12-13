@@ -1,0 +1,21 @@
+---
+import Logo from "./Logo.astro";
+import { SITIO, WHATSAPP_URL } from "../config";
+---
+
+<footer class="border-t border-linea px-5 py-12">
+  <div class="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <Logo class="text-3xl" />
+      <p class="etiqueta mt-4">{SITIO.eslogan}</p>
+    </div>
+    <div class="text-base text-tenue sm:text-right">
+      <p>San Martín, Buenos Aires, Argentina</p>
+      <p>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-texto">
+          Escribime por WhatsApp
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

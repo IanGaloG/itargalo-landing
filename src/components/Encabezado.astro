@@ -1,0 +1,20 @@
+---
+import Logo from "./Logo.astro";
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<header class="sticky top-0 z-40 border-b border-linea bg-fondo/90 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3">
+    <a href={`${base}/`} class="text-2xl" aria-label="Itargalo, inicio">
+      <Logo />
+    </a>
+    <nav aria-label="Secciones" class="hidden gap-7 text-base text-tenue md:flex">
+      <a href="#servicios" class="hover:text-texto">Qué hacemos</a>
+      <a href="#proceso" class="hover:text-texto">Cómo trabajamos</a>
+      <a href="#preguntas" class="hover:text-texto">Preguntas</a>
+    </nav>
+    <BotonWhatsApp texto="Escribime" compacto />
+  </div>
+</header>

@@ -1,0 +1,59 @@
+---
+import Seccion from "./Seccion.astro";
+
+const servicios = [
+  {
+    nombre: "Atención automática por WhatsApp",
+    texto:
+      "Tu WhatsApp responde las preguntas frecuentes, toma reservas o pedidos y te pasa solo lo que necesita una persona.",
+    paraQue: "respondas al instante sin estar pegado al celular.",
+  },
+  {
+    nombre: "Recordatorios automáticos",
+    texto: "Turnos, reservas, pagos o vencimientos: el aviso sale solo, por WhatsApp o mail.",
+    paraQue: "haya menos ausencias, menos olvidos y menos llamadas.",
+  },
+  {
+    nombre: "Reportes y alertas desde tus datos",
+    texto: "Un resumen diario de ventas o pedidos, o un aviso cuando algo baja del mínimo.",
+    paraQue: "sepas cómo viene el negocio sin abrir cinco planillas.",
+  },
+  {
+    nombre: "Presencia digital",
+    texto: "Landing page, perfil de Google Maps optimizado y WhatsApp Business configurado.",
+    paraQue: "te encuentren y te escriban más fácil.",
+  },
+];
+---
+
+<Seccion id="servicios" etiqueta="Qué hacemos" titulo="Lo que dejo funcionando en tu negocio">
+  <ul class="grid gap-px bg-linea sm:grid-cols-2">
+    {
+      servicios.map((servicio, indice) => (
+        <li class="flex flex-col bg-fondo p-6 sm:p-8">
+          <p class="etiqueta mb-4" aria-hidden="true">
+            {String(indice + 1).padStart(2, "0")}
+          </p>
+          <h3 class="text-2xl font-medium">{servicio.nombre}</h3>
+          <p class="mt-3 text-tenue">{servicio.texto}</p>
+          <p class="mt-5 border-t border-linea pt-4">
+            <span class="text-acento">Para que </span>
+            {servicio.paraQue}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-10 border border-dashed border-linea p-6 sm:p-8">
+    <p class="etiqueta mb-4 text-acento">Próximamente</p>
+    <h3 class="text-2xl font-medium">Seguridad inteligente</h3>
+    <p class="mt-3 max-w-3xl text-tenue">
+      Cámaras y sensores que te avisan al celular solo cuando pasa algo que importa: una persona fuera de horario, una
+      puerta abierta, una heladera que perdió frío. Las alertas te llegan a vos.
+    </p>
+    <p class="mt-5 max-w-3xl border-t border-linea pt-4">
+      <span class="text-acento">Para que </span>dejes de enterarte tarde.
+    </p>
+  </div>
+</Seccion>

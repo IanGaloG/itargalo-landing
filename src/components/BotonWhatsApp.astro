@@ -1,0 +1,25 @@
+---
+import { WHATSAPP_URL } from "../config";
+
+interface Props {
+  texto?: string;
+  compacto?: boolean;
+}
+const { texto = "Escribime por WhatsApp", compacto = false } = Astro.props;
+---
+
+<a
+  href={WHATSAPP_URL}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    "inline-flex min-h-12 items-center justify-center gap-3 bg-acento font-medium text-sobre-acento transition-[filter,transform] duration-200 hover:brightness-110 active:translate-y-px",
+    compacto ? "px-4 py-2 text-base" : "px-7 py-4 text-lg",
+  ]}
+>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"></path>
+  </svg>
+  <span>{texto}</span>
+  <span class="sr-only">(abre WhatsApp en otra pestaña)</span>
+</a>

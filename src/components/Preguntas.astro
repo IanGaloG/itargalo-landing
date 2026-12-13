@@ -1,0 +1,50 @@
+---
+import Seccion from "./Seccion.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Necesito saber de tecnología?",
+    respuesta: "No. Yo lo instalo, lo configuro y te enseño lo justo para usarlo.",
+  },
+  {
+    pregunta: "¿Qué pasa si algo deja de funcionar?",
+    respuesta: "Con el plan de mantenimiento lo reviso y lo arreglo. Para eso existe.",
+  },
+  {
+    pregunta: "¿Hay costos además del trabajo?",
+    respuesta:
+      "Algunos servicios externos tienen un costo por uso, como la API oficial de WhatsApp o un servidor para que las automatizaciones corran todo el día. Te los detallo antes de empezar, sin sorpresas.",
+  },
+  {
+    pregunta: "¿Usan WhatsApp “trucho”?",
+    respuesta:
+      "No. Uso solo la API oficial de WhatsApp. Las herramientas no oficiales pueden hacer que te bloqueen el número.",
+  },
+  {
+    pregunta: "¿Trabajan en todo el país?",
+    respuesta:
+      "Las automatizaciones y lo digital, sí: se hacen a distancia. Las instalaciones de cámaras y sensores, cuando estén disponibles, en San Martín y alrededores. Consultame.",
+  },
+];
+---
+
+<Seccion id="preguntas" etiqueta="Preguntas frecuentes" titulo="Lo que me suelen preguntar">
+  <div class="max-w-3xl border-t border-linea">
+    {
+      preguntas.map((item) => (
+        <details class="group border-b border-linea">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-medium [&::-webkit-details-marker]:hidden">
+            <span>{item.pregunta}</span>
+            <span
+              class="text-2xl font-light text-acento transition-transform duration-200 group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p class="pb-6 text-tenue">{item.respuesta}</p>
+        </details>
+      ))
+    }
+  </div>
+</Seccion>

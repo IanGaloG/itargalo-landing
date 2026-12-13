@@ -1,0 +1,49 @@
+---
+import "@fontsource-variable/jost";
+import "../styles/global.css";
+import { SITIO } from "../config";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  indexar?: boolean;
+}
+
+const { titulo = SITIO.titulo, descripcion = SITIO.descripcion, indexar = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="es-AR" data-tema="arena">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    {urlCanonica && <link rel="canonical" href={urlCanonica} />}
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta name="theme-color" content="#1a1714" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {urlCanonica && <meta property="og:url" content={urlCanonica} />}
+    <script is:inline>
+      // Vista previa de temas: agregar ?tema=teal o ?tema=papel a la dirección.
+      const tema = new URLSearchParams(location.search).get("tema");
+      if (["arena", "teal", "papel"].includes(tema)) document.documentElement.dataset.tema = tema;
+    </script>
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-acento focus:px-4 focus:py-2 focus:text-sobre-acento"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

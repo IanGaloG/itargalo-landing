@@ -1,0 +1,22 @@
+---
+import BotonWhatsApp from "./BotonWhatsApp.astro";
+import { SITIO } from "../config";
+---
+
+<section class="concreto px-5 pt-16 pb-20 sm:pt-28 sm:pb-32" aria-labelledby="portada-titulo">
+  <div class="mx-auto max-w-5xl">
+    <p class="etiqueta mb-6">Tecnología para negocios</p>
+    <h1 id="portada-titulo" class="titulo max-w-4xl text-4xl sm:text-6xl">
+      Tu negocio, más seguro y con menos <span class="font-medium text-acento">tareas manuales</span>.
+    </h1>
+    <span class="horizonte my-8 sm:my-10"></span>
+    <p class="max-w-2xl text-xl text-tenue sm:text-2xl">
+      Conecto tu WhatsApp, tus planillas y tus sistemas para que las cosas pasen solas y te enteres a tiempo de lo que
+      importa.
+    </p>
+    <div class="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+      <BotonWhatsApp />
+      <p class="etiqueta">{SITIO.eslogan}</p>
+    </div>
+  </div>
+</section>
