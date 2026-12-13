@@ -6,6 +6,10 @@
 // pero sin destinatario. Completarlo antes de publicar.
 export const WHATSAPP_NUMERO = "";
 
+if (import.meta.env.PROD && !/^\d{10,15}$/.test(WHATSAPP_NUMERO)) {
+  console.warn("\n[itargalo] FALTA WHATSAPP_NUMERO en src/config.ts: los botones abren WhatsApp sin destinatario. No publicar así.\n");
+}
+
 export const WHATSAPP_MENSAJE =
   "Hola Ian, vi la página de Itargalo y quiero consultarte por mi negocio.";
 

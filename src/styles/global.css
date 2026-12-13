@@ -70,12 +70,15 @@ body {
   text-wrap: balance;
 }
 
-.etiqueta {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: var(--tenue);
+/* En la capa de componentes para que una utilidad (ej. text-acento) le pueda cambiar el color. */
+@layer components {
+  .etiqueta {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--tenue);
+  }
 }
 
 /* Línea de horizonte que se dibuja desde la izquierda debajo de cada título. */
